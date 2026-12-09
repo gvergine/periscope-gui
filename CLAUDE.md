@@ -21,5 +21,5 @@ To try against a real daemon on Linux: build periscope-qnx with `cmake --preset 
 
 - Keep the store columnar; never add per-event objects.
 - Colours follow `assets/brand/README.md`: amber `#F59E0B` for failures.
-- CI (`.github/workflows/build.yml`) packages `.deb` (Ubuntu's Qt), NSIS `.exe` and `.dmg` (Qt 6.8 from install-qt-action). `qt_generate_deploy_app_script` needs Qt 6.5+, which is why Linux packaging uses distro Qt and depends on it.
+- CI (`.github/workflows/build.yml`) packages `.deb` (Ubuntu's Qt), NSIS `.exe` and `.dmg` (Qt 6.10 from install-qt-action; Qt 6.8 fails on current macOS SDKs, which dropped the AGL framework). `qt_generate_deploy_app_script` needs Qt 6.5+, which is why Linux packaging uses distro Qt and depends on it.
 - Licence headers: Apache-2.0, SPDX line at the top of each source file.
