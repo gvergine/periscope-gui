@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Periscope
+GenericName=QNX file-open inspector
+Comment=See which files your QNX processes open, live
+Exec=periscope %f
+Icon=periscope
+Terminal=false
+Categories=Development;Debugger;
