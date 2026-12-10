@@ -242,7 +242,7 @@ QWidget *MainWindow::buildFilterBar()
     m_fCall = new QComboBox;
     m_fCall->setAccessibleName(tr("Filter by call"));
     m_fCall->addItem(tr("All calls"), 0);
-    for (quint16 c = PWP_CALL_OPEN; c <= PWP_CALL_OPENDIR; c++)
+    for (quint16 c = PWP_CALL_OPEN; c <= PWP_CALL_LAST; c++)
         m_fCall->addItem(EventStore::callName(c), c);
     m_fFailures = new QCheckBox(tr("Failures only"));
     m_follow = new QCheckBox(tr("Follow"));

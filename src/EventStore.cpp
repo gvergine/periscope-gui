@@ -129,6 +129,8 @@ QString EventStore::flagsText(quint32 f)
 
 QString EventStore::callName(quint16 call)
 {
+    if (call == 0 || call > PWP_CALL_LAST)
+        return QString::number(call); // from a newer daemon
     return QLatin1String(pwp_call_name(call));
 }
 
