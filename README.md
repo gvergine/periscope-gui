@@ -11,7 +11,7 @@
 
 The desktop app for [Periscope](https://github.com/gvergine/periscope-qnx). It connects to `periscoped` on a QNX 8 target, lets you choose which processes to watch, and shows every `open`, `openat`, `creat`, `fopen`, `freopen` and `opendir` they make. Failed opens are tinted amber; `EACCES` and `EPERM`, the usual signs of a secpol denial, stand out more.
 
-![Periscope watching a test program](docs/screenshot.png)
+![Periscope connected to a QNX 8 target: filtering failed opens, inspecting an EACCES on /dev/usb/io-usb-otg, then watching a non-root process denied an SSH host key](docs/demo.gif)
 
 ## Features
 
