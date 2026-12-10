@@ -14,13 +14,21 @@ qt_standard_project_setup()
 
 include(GNUInstallDirs)
 
+# The PWP protocol header comes from periscope-qnx, a submodule pinned to a
+# release tag.
+set(PWP_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/periscope-qnx/include)
+if(NOT EXISTS ${PWP_INCLUDE_DIR}/pwp/pwp.h)
+    message(FATAL_ERROR "third_party/periscope-qnx is empty: run `git submodule update --init` "
+                        "(or clone with --recurse-submodules)")
+endif()
+
 # Code shared by the app and the tests.
 add_library(periscope_core STATIC
     src/EventStore.cpp src/EventStore.h
     src/EventModel.cpp src/EventModel.h
     src/PwpClient.cpp src/PwpClient.h
     src/Capture.cpp src/Capture.h)
-target_include_directories(periscope_core PUBLIC src third_party)
+target_include_directories(periscope_core PUBLIC src ${PWP_INCLUDE_DIR})
 target_link_libraries(periscope_core PUBLIC Qt6::Widgets Qt6::Network)
 target_compile_definitions(periscope_core PUBLIC PERISCOPE_VERSION="${PROJECT_VERSION}")
 
