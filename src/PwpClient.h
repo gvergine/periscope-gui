@@ -32,6 +32,7 @@ class PwpClient : public QObject
     Q_OBJECT
 public:
     explicit PwpClient(QObject *parent = nullptr);
+    ~PwpClient() override;
 
     void connectTo(const QString &host, quint16 port);
     void disconnectFromDaemon();

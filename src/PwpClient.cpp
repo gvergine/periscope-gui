@@ -46,6 +46,13 @@ PwpClient::PwpClient(QObject *parent) : QObject(parent)
     connect(&m_sock, &QTcpSocket::readyRead, this, &PwpClient::onReadyRead);
 }
 
+PwpClient::~PwpClient()
+{
+    // The socket emits disconnected() while it is destroyed; by then this
+    // object is half gone, so stop listening first.
+    m_sock.disconnect(this);
+}
+
 void PwpClient::connectTo(const QString &host, quint16 port)
 {
     m_sock.abort();

@@ -36,6 +36,7 @@ public:
     qint64 timeNs(int i) const { return m_time[i]; }
     qint32 pid(int i) const { return m_pid[i]; }
     qint32 tid(int i) const { return m_tid[i]; }
+    qint32 ppid(int i) const { return m_ppid[i]; }   // 0 if unknown
     quint16 call(int i) const { return m_call[i]; }
     qint32 result(int i) const { return m_result[i]; }
     qint32 err(int i) const { return m_err[i]; }
@@ -64,7 +65,7 @@ private:
     quint32 mapRemote(quint32 remoteId) const;
 
     QVector<qint64> m_time;
-    QVector<qint32> m_pid, m_tid, m_result, m_err;
+    QVector<qint32> m_pid, m_tid, m_ppid, m_result, m_err;
     QVector<quint16> m_call;
     QVector<quint32> m_flags, m_mode, m_path, m_name, m_errName;
 

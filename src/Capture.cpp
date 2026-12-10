@@ -11,7 +11,7 @@
 
 namespace Capture {
 
-const QByteArray kMagic("PSCAP1\n\0", 8);
+const QByteArray kMagic(PWP_CAPTURE_MAGIC, PWP_CAPTURE_MAGIC_LEN);
 
 bool wanted(quint8 type)
 {

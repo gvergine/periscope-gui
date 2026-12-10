@@ -11,7 +11,7 @@ EventStore::EventStore(QObject *parent) : QObject(parent)
 
 void EventStore::clear()
 {
-    m_time.clear(); m_pid.clear(); m_tid.clear(); m_result.clear(); m_err.clear();
+    m_time.clear(); m_pid.clear(); m_tid.clear(); m_ppid.clear(); m_result.clear(); m_err.clear();
     m_call.clear(); m_flags.clear(); m_mode.clear(); m_path.clear(); m_name.clear();
     m_errName.clear();
     // Strings stay: the current stream's ids keep pointing at them.
@@ -86,12 +86,13 @@ int EventStore::addEvents(const uint8_t *p, uint32_t len)
         if (off + rsize > len)
             break;
         pwp_event e;
-        pwp_get_event(p + off, &e);
+        pwp_get_event(p + off, rsize, &e);
         if (e.type != PWP_EV_OPEN)
             continue;
         m_time.append(e.t_ns);
         m_pid.append(e.pid);
         m_tid.append(e.tid);
+        m_ppid.append(e.ppid);
         m_call.append(e.call);
         m_result.append(e.result);
         m_err.append(e.err);

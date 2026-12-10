@@ -76,7 +76,12 @@ MainWindow::MainWindow(QWidget *parent)
     updateStatusBar();
 }
 
-MainWindow::~MainWindow() = default;
+MainWindow::~MainWindow()
+{
+    // m_client is a child and outlives this destructor's body: no more
+    // signals into a half-destroyed window.
+    m_client->disconnect(this);
+}
 
 // ------------------------------------------------------------------ layout
 
@@ -209,8 +214,10 @@ QWidget *MainWindow::buildTargetPanel()
     auto *refresh = new QPushButton(tr("Refresh"));
     procRow->addWidget(refresh);
     v->addLayout(procRow);
-    m_processes = new QTableWidget(0, 3);
-    m_processes->setHorizontalHeaderLabels({tr("PID"), tr("Name"), tr("Watched")});
+    m_processes = new QTableWidget(0, 5);
+    m_processes->setHorizontalHeaderLabels({tr("PID"), tr("Name"), tr("Parent"), tr("Lens"), tr("Watched")});
+    m_processes->horizontalHeaderItem(3)->setToolTip(
+        tr("Whether libperiscope.so is loaded: only these processes can be traced"));
     m_processes->verticalHeader()->setVisible(false);
     m_processes->setEditTriggers(QAbstractItemView::NoEditTriggers);
     m_processes->setSelectionBehavior(QAbstractItemView::SelectRows);
@@ -361,7 +368,16 @@ void MainWindow::onReply(const QJsonObject &obj)
             pid->setData(Qt::DisplayRole, p.value("pid").toInt());
             m_processes->setItem(r, 0, pid);
             m_processes->setItem(r, 1, new QTableWidgetItem(p.value("name").toString()));
-            m_processes->setItem(r, 2, new QTableWidgetItem(p.value("watched").toBool() ? tr("yes") : QString()));
+            auto *ppid = new QTableWidgetItem;
+            if (p.value("ppid").toInt() > 0)
+                ppid->setData(Qt::DisplayRole, p.value("ppid").toInt());
+            m_processes->setItem(r, 2, ppid);
+            // lens: true, false, or null when the daemon cannot tell (older
+            // daemons do not send it at all).
+            const QJsonValue lens = p.value("lens");
+            m_processes->setItem(r, 3, new QTableWidgetItem(lens.isBool() ? (lens.toBool() ? tr("yes") : tr("no"))
+                                                                         : QString()));
+            m_processes->setItem(r, 4, new QTableWidgetItem(p.value("watched").toBool() ? tr("yes") : QString()));
             r++;
         }
         m_processes->setSortingEnabled(true);

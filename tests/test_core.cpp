@@ -42,8 +42,11 @@ QByteArray eventsFrame(const QList<pwp_event> &events, uint16_t rsize = 56)
     pwp_put_u16(h + 4, rsize);
     pwp_put_u16(h + 6, PWP_EVENT_VERSION);
     for (const auto &e : events) {
-        QByteArray r(rsize, '\x7f');
+        // Encode the current version, then cut or pad to rsize (a v1 record
+        // is shorter, a future one longer).
+        QByteArray r(qMax<int>(rsize, PWP_EVENT_SIZE), '\x7f');
         pwp_put_event(reinterpret_cast<uint8_t *>(r.data()), &e);
+        r.truncate(rsize);
         p += r;
     }
     return frame(PWP_EVENTS, p);
@@ -130,6 +133,21 @@ private slots:
         QCOMPARE(store.path(0), QStringLiteral("/etc/app.conf"));
         QCOMPARE(store.path(5), QStringLiteral("/other/path"));
         QCOMPARE(store.processName(5), QStringLiteral("other"));
+    }
+
+    void parentPidByRecordVersion()
+    {
+        pwp_event e = ev(100, PWP_CALL_OPEN, 3, 1, 2);
+        e.ppid = 77;
+        EventStore store;
+        QByteArray s = frame(PWP_HELLO, "{}") + stringsFrame({{1, "/a"}, {2, "app"}});
+        s += eventsFrame({e}, PWP_EVENT_V2_SIZE);
+        s += eventsFrame({e}, PWP_EVENT_V1_SIZE);   // an older daemon
+        feed(&store, s, 1000);
+        QCOMPARE(store.size(), 2);
+        QCOMPARE(store.ppid(0), 77);
+        QCOMPARE(store.ppid(1), 0);
+        QCOMPARE(store.path(1), QStringLiteral("/a"));
     }
 
     void formatsFlagsAndLines()

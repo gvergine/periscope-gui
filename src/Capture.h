@@ -11,9 +11,10 @@ class EventStore;
 
 namespace Capture {
 
-// File layout: the 8 bytes "PSCAP1\n\0", then HELLO, STRINGS and EVENTS
-// frames exactly as the daemon sent them. A HELLO starts a new string-id
-// stream, so captures spanning reconnects or daemons load correctly.
+// File layout (PWP_CAPTURE_MAGIC in pwp.h): the 8 bytes "PSCAP1\n\0", then
+// HELLO, STRINGS and EVENTS frames exactly as the daemon sent them. A HELLO
+// starts a new string-id stream, so captures spanning reconnects or daemons
+// load correctly. periscoped -f writes its spool in this format too.
 extern const QByteArray kMagic;
 
 // Keep only the frame types a capture needs.

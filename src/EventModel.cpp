@@ -83,6 +83,8 @@ QVariant EventModel::data(const QModelIndex &index, int role) const
         return f;
     } else if (role == Qt::ToolTipRole && index.column() == ColPath) {
         return s.path(i);
+    } else if (role == Qt::ToolTipRole && index.column() == ColPid && s.ppid(i)) {
+        return tr("Parent PID %1").arg(s.ppid(i));
     } else if (role == Qt::TextAlignmentRole &&
                (index.column() == ColPid || index.column() == ColTid)) {
         return int(Qt::AlignRight | Qt::AlignVCenter);
