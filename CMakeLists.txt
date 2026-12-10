@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(periscope-gui VERSION 0.1.0
+project(periscope-gui VERSION 0.1.1
         DESCRIPTION "See which files your QNX processes open, live"
         HOMEPAGE_URL "https://github.com/gvergine/periscope-gui"
         LANGUAGES CXX)
