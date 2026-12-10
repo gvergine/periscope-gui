@@ -32,6 +32,8 @@ Packages for Linux (`.deb`), Windows (`.exe` installer) and macOS (`.dmg`) are b
 Requirements: Qt 6.4 or later (Widgets, Network; Test for the tests), CMake 3.21 or later, a C++17 compiler.
 
 ```sh
+git clone --recurse-submodules https://github.com/gvergine/periscope-gui
+cd periscope-gui
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ctest --test-dir build
@@ -51,7 +53,7 @@ To try it without QNX, build [periscope-qnx](https://github.com/gvergine/perisco
 
 ## Protocol
 
-The GUI speaks PWP, the Periscope Wire Protocol, defined in periscope-qnx (`docs/pwp.md`). `third_party/pwp/pwp.h` is a copy of its header; see `third_party/pwp/README.md`.
+The GUI speaks PWP, the Periscope Wire Protocol, defined in periscope-qnx (`docs/pwp.md`). Its header comes from `third_party/periscope-qnx`, a git submodule pinned to a periscope-qnx release (v0.1.0 for this version). In an existing clone without it, run `git submodule update --init`.
 
 ## Licence
 

@@ -9,7 +9,7 @@ Qt 6 Widgets desktop app (C++17, CMake) for Periscope. It connects to `periscope
 - `src/EventModel.*`: table model; rows are an index into the store, filters rebuild the index
 - `src/Capture.*`: `.pscap` files (magic + raw HELLO/STRINGS/EVENTS frames)
 - `src/MainWindow.*`: UI
-- `third_party/pwp/pwp.h`: vendored copy of periscope-qnx `include/pwp/pwp.h`; never edit here, change it upstream and copy
+- `third_party/periscope-qnx`: git submodule pinned to a periscope-qnx release tag; the GUI uses only its `include/pwp/pwp.h`. Never edit it here: change the protocol upstream, release it there, then move the submodule to the new tag (`git -C third_party/periscope-qnx checkout vX.Y.Z` and commit)
 
 ## Build and test
 
