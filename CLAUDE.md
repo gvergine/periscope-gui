@@ -17,6 +17,8 @@ Qt 6 Widgets desktop app (C++17, CMake) for Periscope. It connects to `periscope
 
 To try against a real daemon on Linux: build periscope-qnx with `cmake --preset host`, run `periscoped -a 127.0.0.1`, then `periscope --connect 127.0.0.1 --watch <name>` and run a program with `LD_PRELOAD=.../libperiscope.so`. `--screenshot file.png --screenshot-delay ms` grabs the window and quits, useful for checking the UI headless.
 
+Against real QNX: in periscope-qnx, `tools/vm/vm.sh start` boots a QNX 8 QEMU VM whose PWP port is forwarded to `127.0.0.1:7770`; start `periscoped` there (`vm.sh ssh`, with `nohup` so it outlives the session) and connect the GUI to `127.0.0.1`.
+
 ## Rules
 
 - Keep the store columnar; never add per-event objects.
