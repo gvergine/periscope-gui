@@ -11,8 +11,15 @@ permissions:
 
 jobs:
   linux:
-    name: Linux (.deb)
-    runs-on: ubuntu-24.04
+    name: Linux (.deb, ${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,7 +38,7 @@ jobs:
         run: cd build && cpack
       - uses: actions/upload-artifact@v4
         with:
-          name: periscope-linux-deb
+          name: periscope-linux-deb-${{ matrix.arch }}
           path: build/*.deb
 
   windows:

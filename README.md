@@ -25,7 +25,7 @@ The desktop app for [Periscope](https://github.com/gvergine/periscope-qnx). It c
 
 ## Install
 
-Packages for Linux (`.deb`), Windows (`.exe` installer) and macOS (`.dmg`) are built by GitHub Actions on every push; tagged versions attach them to a [release](https://github.com/gvergine/periscope-gui/releases). The packages are not signed yet, so Windows SmartScreen and macOS Gatekeeper warn on first start.
+Packages for Linux (`.deb`, amd64 and arm64), Windows (`.exe` installer, x64) and macOS (`.dmg`, Apple Silicon) are built by GitHub Actions on every push; tagged versions attach them to a [release](https://github.com/gvergine/periscope-gui/releases). The packages are not signed yet, so Windows SmartScreen and macOS Gatekeeper warn on first start.
 
 ## Build
 
