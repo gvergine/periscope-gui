@@ -53,7 +53,7 @@ To try it without QNX, build [periscope-qnx](https://github.com/gvergine/perisco
 
 ## Protocol
 
-The GUI speaks PWP, the Periscope Wire Protocol, defined in periscope-qnx (`docs/pwp.md`). Its header comes from `third_party/periscope-qnx`, a git submodule pinned to a periscope-qnx release (v0.1.0 for this version). In an existing clone without it, run `git submodule update --init`.
+The GUI speaks PWP, the Periscope Wire Protocol, defined in periscope-qnx (`docs/pwp.md`). Its header comes from `third_party/periscope-qnx`, a git submodule pinned to a periscope-qnx release (v1.0.0 for this version). In an existing clone without it, run `git submodule update --init`.
 
 ## Licence
 
